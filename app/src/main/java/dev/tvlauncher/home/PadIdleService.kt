@@ -38,6 +38,7 @@ class PadIdleService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        try { TvShell.cleanup(this) } catch (e: Throwable) { }
         ui.postDelayed(padTick, 60_000L)
     }
 

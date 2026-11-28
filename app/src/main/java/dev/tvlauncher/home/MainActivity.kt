@@ -158,6 +158,7 @@ class MainActivity : Activity() {
         Ui.init(this)
         Images.init(this)
         prefs = getSharedPreferences("tvlauncher", Context.MODE_PRIVATE)
+        try { TvShell.cleanup(this) } catch (e: Throwable) { }
         repo = AppsRepo(this, prefs)
         IconStyle.play = prefs.getString("play_style", "colors") ?: "colors"
         Sfx.init(this)
@@ -2399,6 +2400,7 @@ class MainActivity : Activity() {
 
     /** Switches USB debugging. Needs WRITE_SECURE_SETTINGS, granted once over adb (docs/ADB.md). */
     private fun setAdb(on: Boolean): Boolean = try {
+        TvShell.userSet(this)
         Settings.Global.putInt(contentResolver, "adb_enabled", if (on) 1 else 0)
     } catch (e: Throwable) { false }
 

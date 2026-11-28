@@ -75,6 +75,7 @@ class QuickKeyService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        try { TvShell.cleanup(this) } catch (e: Throwable) { }
         put(0)
         contentResolver.registerContentObserver(Settings.Global.getUriFor(FLAG), false, watcher)
     }
